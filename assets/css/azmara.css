@@ -1110,7 +1110,7 @@ input[type="button"]:focus-visible {
 .section-title::after {
     content: "";
     flex: 1 1 auto;
-    border-top: 1px solid var(--border-color);
+    border-top: 2px solid var(--border-color);
 }
 
 /* Daftar artikel beranda tanpa bullet, sejajar awal judul seksi */
