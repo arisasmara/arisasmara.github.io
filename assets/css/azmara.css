@@ -1113,6 +1113,12 @@ input[type="button"]:focus-visible {
     border-top: 1px solid var(--border-color);
 }
 
+/* Daftar artikel beranda tanpa bullet, sejajar awal judul seksi */
+.latest-posts ul {
+    list-style: none;
+    padding-left: 0;
+}
+
 .more-link {
     text-align: right;
 }
