@@ -328,11 +328,6 @@ a.site-title:focus-visible {
     box-shadow: none;
 }
 
-.expand-search input[type="search"]::placeholder {
-    color: var(--text-secondary);
-    opacity: 1;
-}
-
 .expand-search input[type="search"]:focus-visible {
     outline-offset: -2px;
 }
@@ -350,12 +345,16 @@ a.site-title:focus-visible {
     border-radius: 0;
     flex-shrink: 0;
     opacity: 0;
+    /* visibility:hidden mengeluarkan tombol dari urutan tab dan pohon
+       aksesibilitas selama pencarian tertutup; ia kembali saat terbuka */
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.2s ease, color 0.15s ease;
+    transition: opacity 0.2s ease, color 0.15s ease, visibility 0.2s;
 }
 
 .expand-search:focus-within .search-submit {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
 }
 

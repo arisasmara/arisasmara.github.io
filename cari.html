@@ -2,12 +2,11 @@
 layout: page
 title: Pencarian
 permalink: /cari/
+hide_header_search: true
 ---
-<form action="{{ '/cari/' | relative_url }}" method="get" role="search">
-  <div class="form-group">
-    <label for="cari-q">Kata kunci</label>
-    <input type="search" id="cari-q" name="q" placeholder="Masukkan kata kunci..." autocomplete="off">
-  </div>
+<form class="search-form-static" action="{{ '/cari/' | relative_url }}" method="get" role="search">
+  <label class="skip" for="cari-q">Kata kunci</label>
+  <input type="search" id="cari-q" name="q" placeholder="Masukkan kata kunci..." autocomplete="off">
   <button type="submit">Cari</button>
 </form>
 <ul id="hasil-pencarian" aria-live="polite"></ul>

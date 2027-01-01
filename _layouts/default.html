@@ -41,6 +41,7 @@
 
     <!-- Kanan: Pencarian & Drawer Menu Berdampingan -->
     <div class="header-actions">
+      {% unless page.hide_header_search %}
       <form class="expand-search" action="{{ '/cari/' | relative_url }}" method="get" role="search">
         <label class="skip" for="header-q">Pencarian</label>
         <span class="search-icon" aria-hidden="true">
@@ -49,9 +50,10 @@
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
         </span>
-        <input type="search" id="header-q" name="q" placeholder="Masukkan kata kunci..." autocomplete="off">
+        <input type="search" id="header-q" name="q" autocomplete="off">
         <button type="submit" class="search-submit">Cari</button>
       </form>
+      {% endunless %}
 
       <details class="nav-drawer" id="nav-drawer">
         <summary class="icon-btn" aria-label="Buka menu navigasi">
