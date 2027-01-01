@@ -1085,10 +1085,6 @@ input[type="button"]:focus-visible {
     margin-bottom: 2em;
 }
 
-.intro-title {
-    margin-top: 0;
-}
-
 .intro .lead {
     margin-bottom: 0;
 }
