@@ -3,12 +3,16 @@ layout: default
 title: Beranda
 description: Diari daring, kode desain web, dan pengalaman kripto.
 ---
-<article>
-  <h1>Artikel</h1>
-  <p class="lead">{{ site.description }}</p>
+<section class="intro">
+  <h1 class="intro-title">Azmara—Catatan Daring Aris Asmara</h1>
+  <p class="lead"><span class="intro-greeting">Salam jumpa</span> di diari daring Azmara. Situs yang bernaung di GitHub ini dikelola oleh Aris Asmara—penggemar seni pengodean dan dunia kripto—bersama Muse.</p>
+</section>
+
+<section class="latest-posts" aria-labelledby="rilis-diari-terkini">
+  <h2 class="section-title" id="rilis-diari-terkini">Rilis Diari Terkini</h2>
   {% if site.posts.size > 0 %}
   <ul>
-    {% for post in site.posts %}
+    {% for post in site.posts limit: 3 %}
     <li>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a><br>
       <small><time datetime="{{ post.date | date_to_xmlschema }}">{% include tanggal.html date=post.date tahun=true %}</time>{% if post.categories.size > 0 %} · {{ post.categories | join: ", " }}{% endif %}</small>
@@ -19,4 +23,7 @@ description: Diari daring, kode desain web, dan pengalaman kripto.
   {% else %}
   <p>Belum ada artikel.</p>
   {% endif %}
-</article>
+  <p class="more-link">
+    <a href="{{ '/arsip/' | relative_url }}">Lihat Arsip &rarr;</a>
+  </p>
+</section>
