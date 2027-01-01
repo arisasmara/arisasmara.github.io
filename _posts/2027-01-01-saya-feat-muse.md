@@ -8,8 +8,8 @@ description: Pos pertama Azmara—dari platform blogging berbantuan alat bawaan 
 ---
 
 <figure>
-  <img src="{{ '/assets/img/saya-feat-muse.png' | relative_url }}" alt="Kartu bergaya hero MWK: buku diari terbuka, rumah, dan roket meluncur di bawah matahari; label AZMARA Diari Daring, chip Pos Pertama, dan judul Saya feat Muse, meluncur ke GitHub." width="1024" height="720">
-  <figcaption>Pos pertama Azmara, 1 Januari 2027—dibangun bersama Muse, dengan bentuk dan pewarnaan kartu hero MWK.</figcaption>
+  <img src="{{ '/assets/img/saya-feat-muse.png' | relative_url }}" alt="Saya feat Muse meluncur ke GitHub: Buku diari terbuka, rumah, dan roket meluncur di bawah matahari." width="1024" height="720">
+  <figcaption>Illustrasi pos pertama Azmara, 1 Januari 2027—dibangun bersama Muse.</figcaption>
 </figure>
 
 Dulu, saya acap kali menggunakan platform *blogging* yang sudah menyediakan alat bawaan untuk memudahkan pembuatan pos. Kita bisa mendesain laman web dengan kemampuan terbatas, tetapi dibarengi dengan fitur yang terbatas pula. Seiring berjalannya waktu, kemampuan bertambah sehingga kebutuhan pun menjadi lebih beragam. Hal ini memicu keingintahuan untuk tampil beda dan unik.
