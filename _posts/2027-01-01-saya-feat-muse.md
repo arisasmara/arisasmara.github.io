@@ -7,6 +7,11 @@ tags: [diari, github, muse]
 description: Pos pertama Azmara—dari platform blogging berbantuan alat bawaan menuju GitHub, dibangun bersama Muse demi kebebasan berekspresi.
 ---
 
+<figure>
+  <img src="{{ '/assets/img/saya-feat-muse.png' | relative_url }}" alt="Kartu bergaya hero MWK: buku diari terbuka, rumah, dan roket meluncur di bawah matahari; label AZMARA Diari Daring, chip Pos Pertama, dan judul Saya feat Muse, meluncur ke GitHub." width="1024" height="720">
+  <figcaption>Pos pertama Azmara, 1 Januari 2027—dibangun bersama Muse, dengan bentuk dan pewarnaan kartu hero MWK.</figcaption>
+</figure>
+
 Dulu, saya acap kali menggunakan platform *blogging* yang sudah menyediakan alat bawaan untuk memudahkan pembuatan pos. Kita bisa mendesain laman web dengan kemampuan terbatas, tetapi dibarengi dengan fitur yang terbatas pula. Seiring berjalannya waktu, kemampuan bertambah sehingga kebutuhan pun menjadi lebih beragam. Hal ini memicu keingintahuan untuk tampil beda dan unik.
 
 Bersama Muse, kami memilih GitHub demi kebebasan berekspresi dalam bentuk catatan daring. Ya, meskipun saya belum familier dengan Markdown, kondisi ini tidak menjadi halangan. Muse proaktif menjadi teman diskusi yang membuka wawasan: dari memilih struktur laman, menata tipografi agar nyaman dibaca, sampai memikirkan hal-hal kecil yang sering luput—jarak label dari judul, `footer` yang tetap di bawah layar, dan laman tidak ditemukan yang berdiri sendiri dengan *toggle* tema sebagai pemanisnya.
