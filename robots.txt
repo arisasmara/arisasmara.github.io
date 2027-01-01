@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azmara.my.id/sitemap.xml
