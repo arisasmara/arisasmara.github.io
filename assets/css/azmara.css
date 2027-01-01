@@ -419,6 +419,17 @@ a.site-title:focus-visible {
     text-decoration: none;
 }
 
+.nav-drawer .navigation [aria-current="page"] {
+    display: block;
+    padding: 0.65rem 1rem;
+    font-size: 0.95em;
+    font-weight: 700;
+    color: var(--accent-teal);
+    background-color: var(--bg-surface);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .nav-drawer .navigation a:hover,
 .nav-drawer .navigation a:focus-visible {
     background-color: var(--bg-surface);
@@ -464,6 +475,17 @@ a.site-title:focus-visible {
     min-height: 1.5rem;
     padding-block: 0.15rem;
     color: var(--text-main);
+}
+
+.info [aria-current="page"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding-block: 0.15rem;
+    font-weight: 700;
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 .info a:hover,

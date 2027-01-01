@@ -36,7 +36,7 @@
       {% if page.layout == 'page' or page.layout == 'post' %}
         {% unless page.standalone %}{% assign has_breadcrumb = true %}{% endunless %}
       {% endif %}
-      {% if has_breadcrumb %}
+      {% if has_breadcrumb or page.url == '/' %}
       <span class="site-title">{{ site.title }}</span>
       {% else %}
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
@@ -70,9 +70,9 @@
         </summary>
         <nav class="navigation" aria-label="Navigasi Utama">
           <ul>
-            <li><a href="{{ '/tentang/' | relative_url }}">Tentang</a></li>
-            <li><a href="{{ '/kategori/' | relative_url }}">Kategori</a></li>
-            <li><a href="{{ '/arsip/' | relative_url }}">Arsip</a></li>
+            <li>{% if page.url == '/tentang/' %}<span aria-current="page">Tentang</span>{% else %}<a href="{{ '/tentang/' | relative_url }}">Tentang</a>{% endif %}</li>
+            <li>{% if page.url == '/kategori/' %}<span aria-current="page">Kategori</span>{% else %}<a href="{{ '/kategori/' | relative_url }}">Kategori</a>{% endif %}</li>
+            <li>{% if page.url == '/arsip/' %}<span aria-current="page">Arsip</span>{% else %}<a href="{{ '/arsip/' | relative_url }}">Arsip</a>{% endif %}</li>
           </ul>
         </nav>
       </details>
@@ -90,9 +90,9 @@
     {% unless page.standalone %}
     <nav class="info" aria-label="Navigasi Sekunder">
       <ul>
-        <li><a href="{{ '/kontak/' | relative_url }}">Kontak</a></li>
-        <li><a href="{{ '/penafian/' | relative_url }}">Penafian</a></li>
-        <li><a href="{{ '/kebijakan-privasi/' | relative_url }}">Kebijakan Privasi</a></li>
+        <li>{% if page.url == '/kontak/' %}<span aria-current="page">Kontak</span>{% else %}<a href="{{ '/kontak/' | relative_url }}">Kontak</a>{% endif %}</li>
+        <li>{% if page.url == '/penafian/' %}<span aria-current="page">Penafian</span>{% else %}<a href="{{ '/penafian/' | relative_url }}">Penafian</a>{% endif %}</li>
+        <li>{% if page.url == '/kebijakan-privasi/' %}<span aria-current="page">Kebijakan Privasi</span>{% else %}<a href="{{ '/kebijakan-privasi/' | relative_url }}">Kebijakan Privasi</a>{% endif %}</li>
       </ul>
     </nav>
     {% endunless %}
@@ -118,7 +118,7 @@
 
   {% unless page.standalone %}
   <div class="wrap mast">
-    <p>©{{ site.time | date: "%Y" }} <a href="{{ '/' | relative_url }}">{{ site.title }}</a>—<a href="#main" title="Kembali ke atas">Atas⌃</a></p>
+    <p>©{{ site.time | date: "%Y" }} {% if page.url == '/' %}<span>{{ site.title }}</span>{% else %}<a href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}—<a href="#main" title="Kembali ke atas">Atas⌃</a></p>
   </div>
   {% endunless %}
 </footer>
