@@ -27,7 +27,15 @@
   <div class="wrap header-bar">
     <!-- Kiri: Identitas Situs (Kapital & Deskripsi Tersembunyi Secara Visual) -->
     <div class="mast">
+      {% assign has_breadcrumb = false %}
+      {% if page.layout == 'page' or page.layout == 'post' %}
+        {% unless page.standalone %}{% assign has_breadcrumb = true %}{% endunless %}
+      {% endif %}
+      {% if has_breadcrumb %}
+      <span class="site-title">{{ site.title }}</span>
+      {% else %}
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      {% endif %}
       <p class="site-desc">{{ site.description }}</p>
     </div>
 

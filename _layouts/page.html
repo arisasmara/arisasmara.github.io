@@ -1,6 +1,15 @@
 ---
 layout: default
 ---
+{% unless page.standalone %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Beranda</a></li>
+    <li aria-current="page">{{ page.title }}</li>
+  </ol>
+</nav>
+{% endunless %}
+
 <article>
   {% if page.label %}<p class="page-label">{{ page.label }}</p>{% endif %}
   <h1>{{ page.title }}</h1>
