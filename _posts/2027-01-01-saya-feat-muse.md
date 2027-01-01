@@ -2,7 +2,7 @@
 layout: post
 title: Saya feat Muse
 date: 2027-01-01
-categories: [Catatan]
+categories: [Diari]
 tags: [diari, github, muse]
 description: Pos pertama Azmara—dari platform blogging berbantuan alat bawaan menuju GitHub, dibangun bersama Muse demi kebebasan berekspresi.
 ---
