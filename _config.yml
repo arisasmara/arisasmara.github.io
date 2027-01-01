@@ -1,0 +1,15 @@
+title: Azmara
+description: Diari daring, kode desain web, dan pengalaman kripto.
+url: "https://arisasmara.github.io"
+baseurl: ""
+lang: id
+timezone: Asia/Makassar
+
+markdown: kramdown
+permalink: /artikel/:title/
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

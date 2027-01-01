@@ -1,0 +1,15 @@
+---
+layout: null
+---
+[
+{% for post in site.posts %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    {% capture tanggal_post %}{% include tanggal.html date=post.date tahun=true %}{% endcapture %}
+    "date": {{ tanggal_post | strip | jsonify }},
+    "description": {{ post.description | default: "" | jsonify }},
+    "categories": {{ post.categories | join: " " | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

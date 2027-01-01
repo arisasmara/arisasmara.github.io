@@ -1,0 +1,39 @@
+---
+layout: page
+title: Pencarian
+permalink: /cari/
+---
+<form action="{{ '/cari/' | relative_url }}" method="get" role="search">
+  <div class="form-group">
+    <label for="cari-q">Kata kunci</label>
+    <input type="search" id="cari-q" name="q" placeholder="Masukkan kata kunci..." autocomplete="off">
+  </div>
+  <button type="submit">Cari</button>
+</form>
+<ul id="hasil-pencarian" aria-live="polite"></ul>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('q') || '';
+    var input = document.getElementById('cari-q');
+    var list = document.getElementById('hasil-pencarian');
+    input.value = q;
+    function esc(t) {
+      return String(t).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    if (!q.trim()) return;
+    fetch('{{ "/search.json" | relative_url }}')
+      .then(function (r) { return r.json(); })
+      .then(function (posts) {
+        var needle = q.toLowerCase();
+        var hits = posts.filter(function (p) {
+          return (p.title + ' ' + p.description + ' ' + p.categories).toLowerCase().indexOf(needle) !== -1;
+        });
+        if (!hits.length) { list.innerHTML = '<li>Tidak ada hasil untuk "' + esc(q) + '".</li>'; return; }
+        list.innerHTML = hits.map(function (p) {
+          return '<li><a href="' + esc(p.url) + '">' + esc(p.title) + '</a> <small>(' + esc(p.date) + ')</small></li>';
+        }).join('');
+      });
+  })();
+</script>

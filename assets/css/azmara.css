@@ -1,0 +1,1053 @@
+/* =========================================
+   1. Modern CSS Reset (Andy Bell, ringkas)
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, pre { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; }
+html:focus-within { scroll-behavior: smooth; }
+body { min-height: 100vh; line-height: 1.5; }
+a:not([class]) { text-decoration-skip-ink: auto; }
+img, picture { max-width: 100%; display: block; }
+input, button, textarea, select { font: inherit; }
+table { border-collapse: collapse; }
+hr { display: block; height: 1px; border: 0; border-top: 1px solid var(--border-color); margin: 1.5em 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* =========================================
+   2. Design Tokens (:root & Dark Mode)
+   ========================================= */
+:root {
+    /* Warna Latar & Permukaan */
+    --bg-page: #fafafa;
+    --bg-surface: #f1f3f4;
+    --bg-input: #ffffff;
+    --border-color: #e0e0e0;
+    --border-strong: #80868b;
+    color-scheme: light;
+
+    /* Warna Teks */
+    --text-main: #202123;
+    --text-secondary: #5f6368;
+    --text-muted: #9aa0a6;
+
+    /* Warna Tautan (Biru) */
+    --link-color: #185abc;
+    --link-hover: #174ea6;
+    --link-tint: #e8f0fe;
+
+    /* Palet Aksen Interaktif (Teal) */
+    --accent-teal: #007b83;
+    --accent-teal-hover: #00666d;
+    --accent-teal-tint: #e4f7fb;
+
+    /* Warna Sorotan Teks */
+    --mark-bg: #fef7e0;
+
+    /* Tipografi & Tata Letak */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --wrap-max: 68ch;
+    --space-block: 1.25em;
+}
+
+/* Mode Gelap Manual ([data-theme="dark"]) */
+:root[data-theme="dark"] {
+    --bg-page: #202124;
+    --bg-surface: #292a2d;
+    --bg-input: #292a2d;
+    --border-color: #3c4043;
+    --border-strong: #80868b;
+    color-scheme: dark;
+    --text-main: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --text-muted: #80868b;
+    --link-color: #8ab4f8;
+    --link-hover: #aecbfa;
+    --link-tint: #1f3352;
+    --accent-teal: #78d9ec;
+    --accent-teal-hover: #a1e3f0;
+    --accent-teal-tint: #16363b;
+    --mark-bg: #42381f;
+}
+
+/* Mode Gelap Otomatis Mengikuti Sistem */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-page: #202124;
+        --bg-surface: #292a2d;
+        --bg-input: #292a2d;
+        --border-color: #3c4043;
+    --border-strong: #80868b;
+    color-scheme: dark;
+        --text-main: #e8eaed;
+        --text-secondary: #9aa0a6;
+        --text-muted: #80868b;
+        --link-color: #8ab4f8;
+        --link-hover: #aecbfa;
+        --link-tint: #1f3352;
+        --accent-teal: #78d9ec;
+        --accent-teal-hover: #a1e3f0;
+        --accent-teal-tint: #16363b;
+        --mark-bg: #42381f;
+    }
+}
+
+/* =========================================
+   3. Base Typography, Layout Wrap & Colors
+   ========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    /* 16px -> 18px */
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Wadah utama agar header, main, nav, dan footer sejajar rapi */
+.wrap {
+    width: 100%;
+    max-width: var(--wrap-max);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+main {
+    flex: 1 0 auto;
+    padding-bottom: 2rem;
+}
+
+/* =========================================
+   4. Links & Focus States
+   ========================================= */
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: static;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    color: var(--link-color);
+    background-color: var(--link-tint);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Indikator fokus keyboard yang jelas untuk semua elemen interaktif */
+:focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 2px;
+}
+
+/* Link khusus di dalam artikel: tetap bergaris bawah agar jelas & aksesibel */
+article a {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+}
+
+article a:hover,
+article a:focus-visible {
+    color: var(--link-hover);
+    text-decoration-thickness: 2px;
+}
+
+/* =========================================
+   5. Masthead, Expandable Search & Nav Drawer
+   ========================================= */
+.header-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem 0.75rem;
+}
+
+.mast-head .mast {
+    min-width: 0;
+}
+
+.site-title {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding-block: 0.2rem;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.site-title:hover,
+.site-title:focus-visible {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+/* Disembunyikan secara visual, tetap ramah SEO & pembaca layar */
+.site-desc {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Kontainer kanan: Pencarian & Drawer berdampingan */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    margin-right: -0.4rem;
+}
+
+/* Tombol ikon drawer */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: var(--text-main);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-btn::-webkit-details-marker {
+    display: none;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+    color: var(--accent-teal);
+    background-color: var(--bg-surface);
+}
+
+/* Bilah pencarian: tertutup = ikon saja, terbuka = melebar menutupi header-bar */
+.expand-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.expand-search:focus-within {
+    position: absolute;
+    inset-inline: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: 2.75rem;
+    background-color: var(--bg-page);
+    border-bottom-color: var(--text-main);
+    z-index: 20;
+}
+
+.expand-search .search-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--text-main);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.expand-search input[type="search"] {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 0.5rem 0 0.25rem;
+    font-size: 1rem;
+    color: var(--text-main);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Saat tertutup, posisikan input menumpuk di atas ikon agar ketukan langsung fokus ke input */
+.expand-search:not(:focus-within) input[type="search"] {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+}
+
+.expand-search input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.expand-search:focus-within input[type="search"] {
+    cursor: text;
+    opacity: 1;
+    box-shadow: none;
+}
+
+.expand-search input[type="search"]::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+.expand-search input[type="search"]:focus-visible {
+    outline-offset: -2px;
+}
+
+.expand-search .search-submit {
+    min-height: 2.75rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    flex-shrink: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, color 0.15s ease;
+}
+
+.expand-search:focus-within .search-submit {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.expand-search .search-submit:hover,
+.expand-search .search-submit:focus-visible {
+    background: transparent;
+    color: var(--accent-teal);
+    box-shadow: none;
+    outline-offset: -2px;
+}
+
+/* Panel Drawer Navigasi Utama */
+.nav-drawer {
+    position: relative;
+}
+
+.nav-drawer[open] > summary {
+    color: var(--accent-teal);
+    background-color: var(--bg-surface);
+}
+
+.nav-drawer .navigation {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 11.5rem;
+    padding: 0.4rem 0;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(32, 33, 35, 0.08);
+    z-index: 15;
+}
+
+:root[data-theme="dark"] .nav-drawer .navigation {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .nav-drawer .navigation {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+}
+
+.nav-drawer .navigation ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+.nav-drawer .navigation li {
+    margin-bottom: 0;
+}
+
+.nav-drawer .navigation a {
+    display: block;
+    padding: 0.65rem 1rem;
+    font-size: 0.95em;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.nav-drawer .navigation a:hover,
+.nav-drawer .navigation a:focus-visible {
+    background-color: var(--bg-surface);
+    color: var(--accent-teal);
+    text-decoration: none;
+    outline-offset: -2px;
+}
+
+/* =========================================
+   5b. Footer Info Bar & Theme Toggle
+   ========================================= */
+.info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-block: 0.5rem;
+}
+
+.info {
+    padding-block: 0;
+    font-size: 0.9em;
+}
+
+.info ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    list-style: none;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+.info li {
+    margin-bottom: 0;
+}
+
+.info a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding-block: 0.15rem;
+    color: var(--text-main);
+}
+
+.info a:hover,
+.info a:focus-visible {
+    color: var(--link-color);
+    text-decoration: underline;
+}
+
+/* Tombol pengalih tema manual di kanan .info */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.85em;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    color: var(--accent-teal);
+    border-color: var(--accent-teal);
+    background-color: var(--bg-surface);
+    box-shadow: none;
+}
+
+.theme-toggle .icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+        display: none;
+    }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+        display: block;
+    }
+}
+
+.mast-foot .mast {
+    padding-block: 0.5rem 2rem;
+}
+
+.mast-foot p {
+    margin-bottom: 0;
+    text-align: left;
+    color: var(--text-secondary);
+    font-size: 0.9em;
+}
+
+.mast-foot p a {
+    display: inline-block;
+    min-height: 1.5rem;
+    padding-block: 0.15rem;
+    color: inherit;
+}
+
+.mast-foot p a:hover,
+.mast-foot p a:focus-visible {
+    color: var(--link-color);
+    text-decoration: underline;
+}
+
+/* =========================================
+   6. Breadcrumbs (<nav class="crumb">)
+   ========================================= */
+.crumb {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.85em;
+    color: var(--text-secondary);
+}
+
+.crumb ol,
+.crumb ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+.crumb li {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.crumb li + li::before {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.75em;
+    margin-inline: 0.55rem;
+    background-color: var(--text-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M1 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M1 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding-block: 0.15rem;
+    color: var(--text-secondary);
+}
+
+.crumb a:hover,
+.crumb a:focus-visible {
+    color: var(--link-color);
+    text-decoration: underline;
+}
+
+.crumb [aria-current="page"] {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* =========================================
+   7. Headings (h1 - h6)
+   ========================================= */
+h1, h2, h3, h4 {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+h5, h6 {
+    margin-top: 1.75em;
+    margin-bottom: 0.5em;
+    text-transform: uppercase;
+}
+
+h1 {
+    /* 28px -> 42px */
+    font-size: clamp(1.75rem, 1.4rem + 1.75vw, 2.625rem);
+    line-height: 1.15;
+}
+
+h2 {
+    /* 22px -> 32px */
+    font-size: clamp(1.375rem, 1.15rem + 1.1vw, 2rem);
+    line-height: 1.2;
+}
+
+h3 {
+    /* 19px -> 24px */
+    font-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+}
+
+h4 {
+    /* 17px -> 20px, penekanan khusus dengan ketebalan */
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h5 {
+    /* 14px -> 16px */
+    font-size: clamp(0.875rem, 0.84rem + 0.18vw, 1rem);
+    line-height: 1.35;
+    letter-spacing: 0.05em;
+}
+
+h6 {
+    /* 13px -> 14px */
+    font-size: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+}
+
+/* =========================================
+   8. Paragraphs, Inline Highlights & Sizes
+   ========================================= */
+p {
+    margin-bottom: var(--space-block);
+}
+
+article > :first-child {
+    margin-top: 0;
+}
+
+/* Teks kecil (catatan kaki, keterangan tambahan, metadata) */
+small {
+    font-size: 0.85em;
+    line-height: 1.45;
+}
+
+/* Teks diperbesar & paragraf pembuka artikel */
+big,
+.lead {
+    font-size: 1.15em;
+    line-height: 1.5;
+}
+
+/* Penanda teks penting & sisipan teks baru */
+mark {
+    background-color: var(--mark-bg);
+    color: var(--text-main);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+ins {
+    background-color: var(--accent-teal-tint);
+    color: var(--accent-teal);
+    text-decoration: none;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+/* =========================================
+   9. Lists (ul / ol / li)
+   ========================================= */
+ul, ol {
+    margin-bottom: var(--space-block);
+    padding-left: 1.5em;
+}
+
+li {
+    margin-bottom: 0.4em;
+}
+
+li:last-child {
+    margin-bottom: 0;
+}
+
+li > ul,
+li > ol {
+    margin-top: 0.4em;
+    margin-bottom: 0;
+}
+
+li > p {
+    margin-bottom: 0.4em;
+}
+
+li > p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   10. Blockquote & Cite
+   ========================================= */
+blockquote {
+    position: relative;
+    background-color: var(--bg-surface);
+    border-left: 4px solid var(--border-color);
+    color: var(--text-main);
+    margin-bottom: var(--space-block);
+    padding: 1.1em 1.25em 1.1em calc(1.5em - 4px);
+}
+
+blockquote::before {
+    content: "“";
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--text-secondary);
+    margin-bottom: 0.25em;
+}
+
+blockquote p {
+    font-style: italic;
+    margin-bottom: 0.75em;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+blockquote cite {
+    display: block;
+    font-style: normal;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+blockquote cite::before {
+    content: "—";
+}
+
+/* =========================================
+   11. Code, Keyboard, Sample & Preformatted
+   ========================================= */
+code, kbd, samp, pre {
+    font-family: var(--font-mono);
+}
+
+code, kbd, samp {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.9em;
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+}
+
+kbd {
+    border: 1px solid var(--border-color);
+    border-bottom-width: 2px;
+}
+
+pre {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: var(--space-block);
+    padding: 1.1em 1.25em;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+    font-size: inherit;
+    border-radius: 0;
+}
+
+/* =========================================
+   12. Figures & Captions (figure / figcaption)
+   ========================================= */
+figure {
+    margin-bottom: var(--space-block);
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+}
+
+figcaption {
+    margin-top: 0.5em;
+    font-size: 0.85em;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   13. Tables (table / thead / th / td)
+   ========================================= */
+.table-wrap {
+    width: 100%;
+    margin-bottom: var(--space-block);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    font-size: 0.9em;
+    line-height: 1.5;
+    text-align: left;
+}
+
+article > table {
+    margin-bottom: var(--space-block);
+}
+
+thead {
+    background-color: var(--bg-surface);
+    border-bottom: 2px solid var(--border-color);
+}
+
+th {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+th, td {
+    padding: 0.65em 0.85em;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+tbody tr:hover {
+    background-color: var(--bg-surface);
+}
+
+/* =========================================
+   14. Forms & Contact Controls
+   ========================================= */
+form {
+    margin-bottom: var(--space-block);
+}
+
+.form-group {
+    margin-bottom: 1em;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35em;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="url"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6em 0.85em;
+    font-family: inherit;
+    font-size: max(1rem, 0.95em);
+    line-height: 1.4;
+    color: var(--text-main);
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px var(--accent-teal-tint);
+}
+
+button:not(.search-submit):not(.theme-toggle),
+input[type="submit"],
+input[type="button"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6em 1.25em;
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--bg-input);
+    background-color: var(--accent-teal);
+    border: 1px solid var(--accent-teal);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:not(.search-submit):not(.theme-toggle):hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background-color: var(--accent-teal-hover);
+    border-color: var(--accent-teal-hover);
+}
+
+button:not(.search-submit):not(.theme-toggle):focus-visible,
+input[type="submit"]:focus-visible,
+input[type="button"]:focus-visible {
+    box-shadow: 0 0 0 3px var(--accent-teal-tint);
+}
+
+/* Override akhir agar aturan form umum tidak menimpa .expand-search */
+.expand-search {
+    margin-bottom: 0;
+}
+
+.expand-search input[type="search"] {
+    padding: 0 0.5rem 0 0.25rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.expand-search:not(:focus-within) input[type="search"] {
+    padding: 0;
+}
+
+.expand-search input[type="search"]:focus {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.expand-search .search-submit {
+    padding: 0.35rem 0.5rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+/* =========================================
+   Laman 404: label, badge, pencarian statis
+   ========================================= */
+.page-label {
+    margin-top: 1.5em;
+    margin-bottom: 0;
+    font-size: 0.9em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #d93025;
+}
+
+.page-label + h1 {
+    margin-top: 0.15em;
+}
+
+:root[data-theme="dark"] .page-label { color: #f28b82; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .page-label { color: #f28b82; }
+}
+
+.badge-ups {
+    display: inline-block;
+    padding: 0.05em 0.5em;
+    font-weight: 700;
+    color: #d93025;
+    background-color: #fce8e6;
+    border-radius: 4px;
+}
+
+.search-form-static {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 1.25em;
+}
+
+.search-form-static input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.search-form-static button {
+    flex: 0 0 auto;
+}
+
+/* Laman berdiri sendiri (404): tanpa header/footer, konten vertikal tengah,
+   hanya toggle tema yang tersisa di bawah */
+.standalone-main {
+    display: flex;
+    align-items: center;
+    padding-block: 2rem;
+}
+
+.standalone-main article {
+    width: 100%;
+}
+
+.standalone-main .page-label {
+    margin-top: 0;
+}
+
+.standalone-foot {
+    padding-bottom: 1.5rem;
+}

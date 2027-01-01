@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<nav class="crumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Beranda</a></li>
+    {% for category in page.categories %}
+    <li><a href="{{ '/kategori/' | relative_url }}#{{ category | slugify }}">{{ category }}</a></li>
+    {% endfor %}
+    <li aria-current="page">{{ page.title }}</li>
+  </ol>
+</nav>
+
+<article>
+  <h1>{{ page.title }}</h1>
+  <p><small><time datetime="{{ page.date | date_to_xmlschema }}">{% include tanggal.html date=page.date tahun=true %}</time>{% if page.categories.size > 0 %} · {{ page.categories | join: ", " }}{% endif %}</small></p>
+  {{ content }}
+</article>

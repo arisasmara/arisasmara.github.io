@@ -1,0 +1,22 @@
+---
+layout: default
+title: Beranda
+description: Diari daring, kode desain web, dan pengalaman kripto.
+---
+<article>
+  <h1>Artikel</h1>
+  <p class="lead">{{ site.description }}</p>
+  {% if site.posts.size > 0 %}
+  <ul>
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a><br>
+      <small><time datetime="{{ post.date | date_to_xmlschema }}">{% include tanggal.html date=post.date tahun=true %}</time>{% if post.categories.size > 0 %} · {{ post.categories | join: ", " }}{% endif %}</small>
+      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Belum ada artikel.</p>
+  {% endif %}
+</article>
