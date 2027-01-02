@@ -1166,6 +1166,13 @@ input[type="button"]:focus-visible {
     padding-left: 0;
 }
 
+/* Pemisah tipis antar artikel; item terakhir tanpa border */
+.latest-posts li:not(:last-child) {
+    margin-bottom: 1em;
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--border-color);
+}
+
 /* Metadata artikel: seragam teks sekunder 0.9em, tanpa mengubah small global */
 .latest-posts small {
     font-size: 0.9em;
