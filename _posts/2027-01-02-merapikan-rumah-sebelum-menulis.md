@@ -7,6 +7,8 @@ tags: [diari, desain, azmara]
 description: Cerita di balik perapian desain beranda Azmara—dari drop cap teal, bio penulis dua tema, hingga penyeragaman CSS sebelum mulai mengisi diari.
 ---
 
+<p class="lead">Cerita di balik perapian desain beranda Azmara—dari drop cap teal, bio penulis dua tema, hingga penyeragaman CSS sebelum mulai mengisi diari.</p>
+
 <figure>
   <img src="{{ '/assets/img/merapikan-rumah-sebelum-menulis.png' | relative_url }}" alt="Merapikan Rumah Sebelum Menulis: Rumah dengan sapu dan ember, buku diari terbuka dan pensil menunggu, kilau bersih di bawah matahari." width="1024" height="720">
 </figure>
