@@ -1105,6 +1105,44 @@ input[type="button"]:focus-visible {
     padding-right: 0.12em;
 }
 
+/* Bio penulis beranda: avatar kiri, nama dan deskripsi di kanan */
+.author-bio {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.875rem, 4vw, 1.25rem);
+}
+
+.author-avatar {
+    flex: 0 0 auto;
+    width: clamp(4.5rem, 18vw, 5.5rem);
+    height: clamp(4.5rem, 18vw, 5.5rem);
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    background-color: var(--bg-surface);
+}
+
+.author-info {
+    min-width: 0;
+}
+
+.author-name {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.25em;
+    line-height: 1.3;
+}
+
+.author-name em {
+    font-weight: 400;
+}
+
+.author-desc {
+    margin: 0.2em 0 0;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
 /* Judul seksi: huruf besar semua, ukuran persis h5, garis horizontal di kanan */
 .section-title {
     display: flex;
