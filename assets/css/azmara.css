@@ -1094,6 +1094,17 @@ input[type="button"]:focus-visible {
     font-weight: 700;
 }
 
+/* Drop cap huruf S pada sapaan intro: teal, tanpa kotak */
+.intro p.lead::first-letter {
+    float: left;
+    font-size: 3.2em;
+    line-height: 0.8;
+    font-weight: 700;
+    color: var(--accent-teal);
+    padding-top: 0.08em;
+    padding-right: 0.12em;
+}
+
 /* Judul seksi: huruf besar semua, ukuran persis h5, garis horizontal di kanan */
 .section-title {
     display: flex;
