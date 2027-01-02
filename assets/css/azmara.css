@@ -569,7 +569,7 @@ a.site-title:focus-visible {
 .crumb ol,
 .crumb ul {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     list-style: none;
     margin-bottom: 0;
@@ -579,11 +579,17 @@ a.site-title:focus-visible {
 .crumb li {
     display: inline-flex;
     align-items: center;
+    min-width: 0;
     margin-bottom: 0;
+}
+
+.crumb li:not([aria-current="page"]) {
+    flex: 0 0 auto;
 }
 
 .crumb li + li::before {
     content: "";
+    flex: 0 0 auto;
     display: inline-block;
     width: 0.45em;
     height: 0.75em;
@@ -608,8 +614,16 @@ a.site-title:focus-visible {
 }
 
 .crumb [aria-current="page"] {
+    flex: 1 1 auto;
     color: var(--text-main);
     font-weight: 500;
+}
+
+.crumb [aria-current="page"] > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .crumb + article > h1 {

@@ -7,7 +7,7 @@ layout: default
     {% for category in page.categories %}
     <li><a href="{{ '/kategori/' | relative_url }}#{{ category | slugify }}">{{ category }}</a></li>
     {% endfor %}
-    <li aria-current="page">{{ page.title }}</li>
+    <li aria-current="page" title="{{ page.title }}"><span>{{ page.title }}</span></li>
   </ol>
 </nav>
 

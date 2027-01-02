@@ -7,6 +7,10 @@ tags: [diari, desain, azmara]
 description: Cerita di balik perapian desain beranda Azmara—dari drop cap teal, bio penulis dua tema, hingga penyeragaman CSS sebelum mulai mengisi diari.
 ---
 
+<figure>
+  <img src="{{ '/assets/img/merapikan-rumah-sebelum-menulis.png' | relative_url }}" alt="Merapikan Rumah Sebelum Menulis: Rumah dengan sapu dan ember, buku diari terbuka dan pensil menunggu, kilau bersih di bawah matahari." width="1024" height="720">
+</figure>
+
 Dari kemarin kami mengurus desain. Postingnya baru satu-satunya.
 
 Bukan karena tidak ada yang ingin ditulis. Rumahnya saja yang belum terasa selesai. Beranda masih perlu sapaan yang hangat, profil penulis yang jelas, dan daftar rilis yang tidak berebut perhatian. Hal-hal kecil, tetapi justru hal kecil itulah yang membuat sebuah situs terasa dirawat atau dibiarkan.
