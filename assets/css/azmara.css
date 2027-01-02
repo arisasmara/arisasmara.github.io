@@ -5,11 +5,9 @@
 body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, pre { margin: 0; }
 ul[role="list"], ol[role="list"] { list-style: none; }
 html:focus-within { scroll-behavior: smooth; }
-body { min-height: 100vh; line-height: 1.5; }
 a:not([class]) { text-decoration-skip-ink: auto; }
 img, picture { max-width: 100%; display: block; }
 input, button, textarea, select { font: inherit; }
-table { border-collapse: collapse; }
 hr { display: block; height: 1px; border: 0; border-top: 1px solid var(--border-color); margin: 1.5em 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   html:focus-within { scroll-behavior: auto; }
@@ -59,7 +57,6 @@ hr { display: block; height: 1px; border: 0; border-top: 1px solid var(--border-
     --bg-surface: #292a2d;
     --bg-input: #292a2d;
     --border-color: #3c4043;
-    --border-strong: #80868b;
     color-scheme: dark;
     --text-main: #e8eaed;
     --text-secondary: #9aa0a6;
@@ -80,8 +77,7 @@ hr { display: block; height: 1px; border: 0; border-top: 1px solid var(--border-
         --bg-surface: #292a2d;
         --bg-input: #292a2d;
         --border-color: #3c4043;
-    --border-strong: #80868b;
-    color-scheme: dark;
+        color-scheme: dark;
         --text-main: #e8eaed;
         --text-secondary: #9aa0a6;
         --text-muted: #80868b;
@@ -98,10 +94,6 @@ hr { display: block; height: 1px; border: 0; border-top: 1px solid var(--border-
 /* =========================================
    3. Base Typography, Layout Wrap & Colors
    ========================================= */
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
 body {
     display: flex;
     flex-direction: column;
@@ -276,7 +268,6 @@ a.site-title:focus-visible {
     top: 50%;
     transform: translateY(-50%);
     width: auto;
-    height: 2.75rem;
     background-color: var(--bg-page);
     border-bottom-color: var(--text-main);
     z-index: 20;
@@ -325,6 +316,11 @@ a.site-title:focus-visible {
 .expand-search:focus-within input[type="search"] {
     cursor: text;
     opacity: 1;
+}
+
+/* Aturan form umum tidak boleh menimpa pencarian header */
+.expand-search input[type="search"]:focus {
+    border-color: transparent;
     box-shadow: none;
 }
 
@@ -360,9 +356,7 @@ a.site-title:focus-visible {
 
 .expand-search .search-submit:hover,
 .expand-search .search-submit:focus-visible {
-    background: transparent;
     color: var(--accent-teal);
-    box-shadow: none;
     outline-offset: -2px;
 }
 
@@ -411,18 +405,19 @@ a.site-title:focus-visible {
     margin-bottom: 0;
 }
 
-.nav-drawer .navigation a {
+.nav-drawer .navigation a,
+.nav-drawer .navigation [aria-current="page"] {
     display: block;
     padding: 0.65rem 1rem;
     font-size: 0.95em;
+}
+
+.nav-drawer .navigation a {
     color: var(--text-main);
     text-decoration: none;
 }
 
 .nav-drawer .navigation [aria-current="page"] {
-    display: block;
-    padding: 0.65rem 1rem;
-    font-size: 0.95em;
     font-weight: 700;
     color: var(--accent-teal);
     background-color: var(--bg-surface);
@@ -451,7 +446,6 @@ a.site-title:focus-visible {
 }
 
 .info {
-    padding-block: 0;
     font-size: 0.9em;
 }
 
@@ -469,19 +463,19 @@ a.site-title:focus-visible {
     margin-bottom: 0;
 }
 
-.info a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.5rem;
-    padding-block: 0.15rem;
-    color: var(--text-main);
-}
-
+.info a,
 .info [aria-current="page"] {
     display: inline-flex;
     align-items: center;
     min-height: 1.5rem;
     padding-block: 0.15rem;
+}
+
+.info a {
+    color: var(--text-main);
+}
+
+.info [aria-current="page"] {
     font-weight: 700;
     color: var(--link-color);
     text-decoration: underline;
@@ -501,7 +495,6 @@ a.site-title:focus-visible {
     min-height: 2.5rem;
     gap: 0.4rem;
     padding: 0.5rem 0.75rem;
-    font-family: inherit;
     font-size: 0.85em;
     font-weight: 500;
     line-height: 1.3;
@@ -518,7 +511,6 @@ a.site-title:focus-visible {
     color: var(--accent-teal);
     border-color: var(--accent-teal);
     background-color: var(--bg-surface);
-    box-shadow: none;
 }
 
 .theme-toggle .icon-sun {
@@ -548,7 +540,6 @@ a.site-title:focus-visible {
 
 .mast-foot p {
     margin-bottom: 0;
-    text-align: left;
     color: var(--text-secondary);
     font-size: 0.9em;
 }
@@ -570,8 +561,7 @@ a.site-title:focus-visible {
    6. Breadcrumbs (<nav class="crumb">)
    ========================================= */
 .crumb {
-    margin-top: 0.75rem;
-    margin-bottom: 0.75rem;
+    margin-block: 0.75rem;
     font-size: 0.85em;
     color: var(--text-secondary);
 }
@@ -839,7 +829,6 @@ figure {
 }
 
 figure img {
-    display: block;
     width: 100%;
     height: auto;
     border: 1px solid var(--border-color);
@@ -863,6 +852,7 @@ figcaption {
 
 table {
     width: 100%;
+    border-collapse: collapse;
     font-size: 0.9em;
     line-height: 1.5;
     text-align: left;
@@ -920,7 +910,6 @@ textarea {
     display: block;
     width: 100%;
     padding: 0.6em 0.85em;
-    font-family: inherit;
     font-size: max(1rem, 0.95em);
     line-height: 1.4;
     color: var(--text-main);
@@ -958,7 +947,6 @@ input[type="button"] {
     align-items: center;
     justify-content: center;
     padding: 0.6em 1.25em;
-    font-family: inherit;
     font-size: 0.95em;
     font-weight: 600;
     line-height: 1.4;
@@ -981,34 +969,6 @@ button:not(.search-submit):not(.theme-toggle):focus-visible,
 input[type="submit"]:focus-visible,
 input[type="button"]:focus-visible {
     box-shadow: 0 0 0 3px var(--accent-teal-tint);
-}
-
-/* Override akhir agar aturan form umum tidak menimpa .expand-search */
-.expand-search {
-    margin-bottom: 0;
-}
-
-.expand-search input[type="search"] {
-    padding: 0 0.5rem 0 0.25rem;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-}
-
-.expand-search:not(:focus-within) input[type="search"] {
-    padding: 0;
-}
-
-.expand-search input[type="search"]:focus {
-    border-color: transparent;
-    box-shadow: none;
-}
-
-.expand-search .search-submit {
-    padding: 0.35rem 0.5rem;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
 }
 
 /* =========================================
