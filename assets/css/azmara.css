@@ -1163,6 +1163,7 @@ input[type="button"]:focus-visible {
 .author-desc {
     margin: 0.2em 0 0;
     color: var(--text-secondary);
+    font-size: 0.9em;
     line-height: 1.45;
 }
 
@@ -1189,6 +1190,11 @@ input[type="button"]:focus-visible {
 .latest-posts ul {
     list-style: none;
     padding-left: 0;
+}
+
+/* Metadata artikel: seragam teks sekunder 0.9em, tanpa mengubah small global */
+.latest-posts small {
+    font-size: 0.9em;
 }
 
 .more-link {
