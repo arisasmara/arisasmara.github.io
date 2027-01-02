@@ -1122,6 +1122,29 @@ input[type="button"]:focus-visible {
     background-color: var(--bg-surface);
 }
 
+/* Avatar mengikuti tema: versi terang latar putih, versi gelap latar hitam */
+.author-avatar--dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .author-avatar--light {
+    display: none;
+}
+
+:root[data-theme="dark"] .author-avatar--dark {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .author-avatar--light {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]) .author-avatar--dark {
+        display: block;
+    }
+}
+
 .author-info {
     min-width: 0;
 }
